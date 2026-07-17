@@ -11,6 +11,7 @@ export class BrowserController {
 
     this.browser = await chromium.launch({
       headless: true,
+      args: ["--no-sandbox", "--disable-setuid-sandbox"],
     });
 
     this.context = await this.browser.newContext({
