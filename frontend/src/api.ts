@@ -1,7 +1,7 @@
-const BASE_URL = "http://localhost:3000";
+import { API_URL } from "./config";
 
 export async function startBrowser() {
-  const res = await fetch(`${BASE_URL}/start`, {
+  const res = await fetch(`${API_URL}/start`, {
     method: "POST",
   });
 
@@ -13,7 +13,7 @@ export async function startBrowser() {
 }
 
 export async function navigate(url: string) {
-  const res = await fetch(`${BASE_URL}/navigate`, {
+  const res = await fetch(`${API_URL}/navigate`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

@@ -1,7 +1,9 @@
+import { WS_URL } from "./config";
+
 let socket: WebSocket | null = null;
 
 export function connect(onFrame: (image: string) => void) {
-  socket = new WebSocket("ws://localhost:3000");
+   socket = new WebSocket(WS_URL);
 
   socket.onopen = () => {
     console.log("connected");

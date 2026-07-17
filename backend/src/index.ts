@@ -1,15 +1,19 @@
 import express from "express";
 import cors from "cors";
 
+import { config } from "./config.js";
 import { browser } from "./browser.js";
 import { setupWebSocket } from "./websocket.js";
 
 const app = express();
 
-app.use(cors());
-app.use(express.json());
+app.use(
+  cors({
+    origin: config.frontendUrl,
+  }),
+);
 
-const PORT = 3000;
+app.use(express.json());
 
 app.get("/", (_, res) => {
   res.json({
@@ -62,8 +66,8 @@ app.post("/navigate", async (req, res) => {
   }
 });
 
-const server = app.listen(PORT, () => {
-  console.log(`server's up at http://localhost:${PORT} ; enjoy~`);
+const server = app.listen(config.port, () => {
+  console.log(`server running on port ${config.port} ; enjoy~`);
 });
 
 setupWebSocket(server);
